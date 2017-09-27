@@ -28,15 +28,19 @@ Custom commands can also be added. The node module name or script path is added 
 - **Create the plugin**
 Suppose this is stored in `~/fetch.js`
 ```js
-module.exports = function(link, data) {
-    return download(link);
+module.exports = function(stupefy) {
+   return {
+        fetch: function(link, data ) {
+             return download(link);
+        }
+   }
 }
 ```
 - **Registration**
 In ~/.stupefy.json
 ```json
 {
-    "plugins": [ "~/fetch.js" ]
+    "plugins": [ "/Users/[username]/fetch" ]
 }
 ```
 
